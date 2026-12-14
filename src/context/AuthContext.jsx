@@ -33,6 +33,10 @@ export const AuthProvider = ({ children }) => {
     const res = await api.post("/auth/login", { email, password });
     return storeSession(res.data.data);
   };
+  const requestLoginOtp = async (email) => {
+    const res = await api.post("/auth/request-login-otp", { email });
+    return res.data;
+  };
   const verifyEmail = async (email, otp, challengeToken) => {
     const res = await api.post("/auth/verify-email", {
       email,
@@ -77,6 +81,7 @@ export const AuthProvider = ({ children }) => {
         verifyEmail,
         resendOtp,
         login,
+        requestLoginOtp,
         forgotPassword,
         resetPassword,
         logout,

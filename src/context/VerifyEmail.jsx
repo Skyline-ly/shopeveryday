@@ -5,6 +5,7 @@ import "../styles/auth.css";
 
 export default function VerifyEmail() {
   const [searchParams] = useSearchParams();
+  const isLoginOtp = searchParams.get("mode") === "login";
   const [email] = useState(searchParams.get("email") || "");
   const [otp, setOtp] = useState("");
   const [error, setError] = useState("");
@@ -79,10 +80,11 @@ export default function VerifyEmail() {
   return (
     <div className="auth-container">
       <div className="auth-card">
-        <h2>Verify Email</h2>
+        <h2>{isLoginOtp ? "Sign in with email code" : "Verify Email"}</h2>
         <p className="auth-subtitle">
-          Enter the 6-digit code sent to your email. We’ll verify it
-          automatically.
+          {isLoginOtp
+            ? "Enter the 6-digit code sent to your email to sign in."
+            : "Enter the 6-digit code sent to your email. We’ll verify it automatically."}
         </p>
 
         {error && <div className="error-box" role="alert">{error}</div>}
@@ -90,7 +92,9 @@ export default function VerifyEmail() {
 
         {!challengeToken ? (
           <div className="info-box" role="status">
-            Sign in with your email and password to start verification.
+            {isLoginOtp
+              ? "Request a sign-in code from the login page to continue."
+              : "Sign in with your email and password to start verification."}
             <div className="auth-verification-link">
               <Link to="/login">Go to login</Link>
             </div>
