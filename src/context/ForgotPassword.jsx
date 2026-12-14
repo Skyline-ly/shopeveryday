@@ -1,12 +1,15 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { Eye, EyeOff } from "lucide-react";
 import api from "../api/axios";
+import "../styles/auth.css";
 
 
 export default function ForgotPassword() {
   const [email, setEmail] = useState("");
   const [otp, setOtp] = useState("");
   const [newPassword, setNewPassword] = useState("");
+  const [showNewPassword, setShowNewPassword] = useState(false);
   const [step, setStep] = useState(1); // 1 = request OTP, 2 = reset
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -105,13 +108,26 @@ export default function ForgotPassword() {
             </div>
             <div className="form-group">
               <label>New password (min 8)</label>
-              <input
-                type="password"
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-                minLength={8}
-                required
-              />
+              <div className="password-input-wrapper">
+                <input
+                  type={showNewPassword ? "text" : "password"}
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  minLength={8}
+                  required
+                />
+                <button
+                  type="button"
+                  className="password-visibility-toggle"
+                  onClick={() => setShowNewPassword((visible) => !visible)}
+                  aria-label={
+                    showNewPassword ? "Hide password" : "Show password"
+                  }
+                  aria-pressed={showNewPassword}
+                >
+                  {showNewPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
             </div>
             <button type="submit" className="btn-primary" disabled={loading}>
               {loading ? "Saving…" : "Reset Password"}
