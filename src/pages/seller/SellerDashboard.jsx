@@ -22,6 +22,13 @@ function getCategoryColor(name) {
   return CATEGORY_COLORS[hash % CATEGORY_COLORS.length];
 }
 
+function formatEarnings(value) {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+  }).format(Number(value || 0));
+}
+
 export default function SellerDashboard() {
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ["seller-dashboard-summary"],
@@ -110,7 +117,7 @@ export default function SellerDashboard() {
             <strong>
               {isLoading || isError
                 ? "—"
-                : `$${Number(summary?.totalEarnings ?? 0).toFixed(2)}`}
+                : formatEarnings(summary?.totalEarnings)}
             </strong>
             <span className="seller-dashboard__stat-note">
               Product sales, delivery excluded
